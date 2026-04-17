@@ -1,0 +1,9 @@
+{
+  "id": "empty-note-reaper",
+  "name": "Empty Note Reaper",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Silently deletes empty dated notes when closed. Only acts on today's dated notes with no body content.",
+  "author": "aioue",
+  "isDesktopOnly": false
+}
