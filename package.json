@@ -1,0 +1,12 @@
+{
+  "name": "reaper",
+  "version": "1.2.1",
+  "description": "Obsidian plugin: reap empty dated notes and completely empty folders",
+  "main": "main.js",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "bundle": "bash bundle.sh",
+    "deploy": "bash deploy.sh"
+  },
+  "private": true
+}
