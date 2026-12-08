@@ -1,0 +1,28 @@
+# The same test and build steps release.yml runs, on every pull request, so a
+# change or dependency bump that breaks the plugin fails before it reaches main
+# (where a version bump publishes a release).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # Started by bot-pr-merge.yml after a Dependabot merge, which raises no push.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # Node 20 reached end of life in April 2026; 24 is the active LTS.
+          node-version: "24"
+      - name: Test
+        run: npm test
+      - name: Bundle for Obsidian/BRAT
+        run: bash bundle.sh
